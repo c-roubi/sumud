@@ -1,0 +1,16 @@
+detection accuracy benchmark
+  20 runs, 700 packets each, noise on, thresholds fixed
+
+  rule                precision   recall      f1
+  --------------------------------------------
+  port-scan                0.74     1.00    0.85
+  brute-force              0.95     1.00    0.98
+  syn-flood                1.00     1.00    1.00
+  icmp-flood               1.00     1.00    1.00
+  distributed-scan         1.00     1.00    1.00
+
+  overall
+  macro precision      : 0.939
+  macro recall         : 1.000
+  macro F1             : 0.965
+  false-positive rate  : 0.050

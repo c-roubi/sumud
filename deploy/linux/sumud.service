@@ -1,0 +1,56 @@
+[Unit]
+# Sumud network intrusion detection service.
+# Runs live detection and the dashboard continuously.
+Description=Sumud Network Intrusion Detection
+Documentation=https://github.com/c-roubi/sumud
+# Start only once the network is up, since we capture from an interface.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# The user and group the service runs as. A dedicated unprivileged user is
+# recommended; it needs the capability to capture packets (granted below).
+User=sumud
+Group=sumud
+
+# Where the alert database and any working files live.
+WorkingDirectory=/var/lib/sumud
+Environment=SUMUD_DB=/var/lib/sumud/sumud.db
+
+# The command. Adjust --interface to your capture interface (see: sumud interfaces).
+# --host 0.0.0.0 exposes the dashboard on the network; keep 127.0.0.1 to bind
+# locally only. --retention-days keeps the database bounded.
+ExecStart=/usr/local/bin/sumud service \
+    --interface eth0 \
+    --host 127.0.0.1 \
+    --port 8000 \
+    --db /var/lib/sumud/sumud.db \
+    --retention-days 30
+
+# Grant just the packet-capture capability instead of running as root.
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+
+# Restart automatically on failure, with a short delay, for 24/7 operation.
+Restart=always
+RestartSec=5
+
+# Hardening: limit what the service can touch, since it faces the network.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/sumud
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_PACKET
+
+# Send logs to the journal (view with: journalctl -u sumud -f).
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sumud
+
+[Install]
+WantedBy=multi-user.target

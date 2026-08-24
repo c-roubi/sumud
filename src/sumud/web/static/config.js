@@ -1,0 +1,1 @@
+window.SUMUD_WS_PORT = 58918;

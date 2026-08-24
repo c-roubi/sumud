@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Sumud launchd service for macOS.
+
+  Install to /Library/LaunchDaemons/ to run at boot for all users, then load
+  with:  sudo launchctl load /Library/LaunchDaemons/com.sumud.service.plist
+
+  Adjust the interface (en0 for Wi-Fi, en1 for wired is common) and the path to
+  the sumud binary. Find your interfaces with:  sumud interfaces
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.sumud.service</string>
+
+    <!-- The command and its arguments. Replace /usr/local/bin/sumud with the
+         output of `which sumud`, and en0 with your capture interface. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/sumud</string>
+        <string>service</string>
+        <string>--interface</string>
+        <string>en0</string>
+        <string>--host</string>
+        <string>127.0.0.1</string>
+        <string>--port</string>
+        <string>8000</string>
+        <string>--db</string>
+        <string>/usr/local/var/sumud/sumud.db</string>
+        <string>--retention-days</string>
+        <string>30</string>
+    </array>
+
+    <!-- Start at load (boot) and keep it running 24/7. -->
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Back off between rapid restarts. -->
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+
+    <!-- Working directory for the database. -->
+    <key>WorkingDirectory</key>
+    <string>/usr/local/var/sumud</string>
+
+    <!-- Log output to files under /usr/local/var/log. -->
+    <key>StandardOutPath</key>
+    <string>/usr/local/var/log/sumud.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/var/log/sumud.error.log</string>
+
+    <!-- Packet capture needs elevated privileges; run as root. -->
+    <key>UserName</key>
+    <string>root</string>
+</dict>
+</plist>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumud: live intrusion monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanline" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">SUMUD</span>
+    <span class="brand-sub">steadfast network watch</span>
+  </div>
+  <div class="topbar-right">
+    <a class="export-btn" id="export-json" href="/api/export/json" download title="Export alerts as JSON">export json</a>
+    <a class="export-btn" id="export-csv" href="/api/export/csv" download title="Export alerts as CSV">export csv</a>
+    <button class="sound-btn" id="sound-toggle" title="Toggle alert sounds">sound on</button>
+    <div class="status" id="status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">connecting</span>
+    </div>
+  </div>
+</header>
+
+<main class="grid">
+
+  <section class="panel pulse-panel" aria-label="Live packet pulse">
+    <div class="panel-head">
+      <h2>packet pulse</h2>
+      <div class="rate">
+        <span class="rate-value" id="pps">0</span>
+        <span class="rate-label">pkt/s</span>
+      </div>
+    </div>
+    <canvas id="pulse" class="pulse-canvas"></canvas>
+    <div class="pulse-legend">
+      <span class="lg lg-benign">benign</span>
+      <span class="lg lg-medium">medium</span>
+      <span class="lg lg-high">high</span>
+    </div>
+  </section>
+
+  <section class="panel counters-panel" aria-label="Detections by rule">
+    <div class="panel-head"><h2>detections</h2></div>
+    <ul class="counters" id="counters">
+      <li class="counter" data-rule="port-scan">
+        <span class="counter-rule">port-scan</span>
+        <span class="counter-value" data-count="port-scan">0</span>
+      </li>
+      <li class="counter" data-rule="syn-flood">
+        <span class="counter-rule">syn-flood</span>
+        <span class="counter-value" data-count="syn-flood">0</span>
+      </li>
+      <li class="counter" data-rule="brute-force">
+        <span class="counter-rule">brute-force</span>
+        <span class="counter-value" data-count="brute-force">0</span>
+      </li>
+      <li class="counter" data-rule="icmp-flood">
+        <span class="counter-rule">icmp-flood</span>
+        <span class="counter-value" data-count="icmp-flood">0</span>
+      </li>
+      <li class="counter" data-rule="distributed-scan">
+        <span class="counter-rule">distributed-scan</span>
+        <span class="counter-value" data-count="distributed-scan">0</span>
+      </li>
+    </ul>
+    <div class="totals">
+      <div class="total">
+        <span class="total-value" id="total-packets">0</span>
+        <span class="total-label">packets inspected</span>
+      </div>
+      <div class="total">
+        <span class="total-value" id="total-alerts">0</span>
+        <span class="total-label">alerts raised</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel timeline-panel" aria-label="Alert timeline">
+    <div class="panel-head"><h2>timeline</h2></div>
+    <div class="timeline" id="timeline"></div>
+    <div class="timeline-axis"><span>earlier</span><span>now</span></div>
+  </section>
+
+  <section class="panel feed-panel" aria-label="Live alert feed">
+    <div class="panel-head">
+      <h2>alert feed</h2>
+      <span class="feed-hint" id="feed-hint">waiting for traffic</span>
+    </div>
+    <ol class="feed" id="feed"></ol>
+  </section>
+
+  <section class="panel charts-panel" aria-label="Alert distribution">
+    <div class="panel-head">
+      <h2>distribution</h2>
+      <span class="feed-hint" id="stats-total">0 total</span>
+    </div>
+    <div class="charts">
+      <div class="chart-block">
+        <h3 class="chart-title">by rule</h3>
+        <div class="bar-chart" id="chart-rule"></div>
+      </div>
+      <div class="chart-block">
+        <h3 class="chart-title">by severity</h3>
+        <div class="bar-chart" id="chart-severity"></div>
+      </div>
+      <div class="chart-block">
+        <h3 class="chart-title">top sources</h3>
+        <div class="bar-chart" id="chart-sources"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>Sumud is for networks you own or are authorized to inspect.</span>
+  <span class="footer-mode" id="footer-mode">simulation</span>
+</footer>
+
+<!-- Alert detail drawer: slides in from the right when an alert is clicked. -->
+<div class="drawer-overlay" id="drawer-overlay" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Alert detail" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <div class="drawer-title-wrap">
+      <span class="drawer-sev" id="drawer-sev">—</span>
+      <h2 class="drawer-title" id="drawer-title">Alert</h2>
+    </div>
+    <button class="drawer-close" id="drawer-close" aria-label="Close">close</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
