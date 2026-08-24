@@ -13,19 +13,18 @@ authors = [
     {name = "Khaled Roubi", email = "ropyk801@gmail.com"}
 ]
 keywords = ["nids", "security", "network", "detection"]
-
-[project.urls]
-Homepage = "https://github.com/c-roubi/sumud"
-Repository = "https://github.com/c-roubi/sumud"
-Changelog = "https://github.com/c-roubi/sumud/blob/main/CHANGELOG.md"
-Issues = "https://github.com/c-roubi/sumud/issues"
-
 dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "ruff>=0.3.0", "mypy>=1.0"]
 live = ["scapy>=2.5"]
 web = ["websockets>=12.0"]
+
+[project.urls]
+Homepage = "https://github.com/c-roubi/sumud"
+Repository = "https://github.com/c-roubi/sumud"
+Changelog = "https://github.com/c-roubi/sumud/blob/main/CHANGELOG.md"
+Issues = "https://github.com/c-roubi/sumud/issues"
 
 [project.scripts]
 sumud = "sumud.cli:main"
